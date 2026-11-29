@@ -91,6 +91,14 @@ KI-Schritte laufen über **one.intelligence**, mit dem eigenen Zugang der Person
 ### Ohne Zugang
 Offene Daten über den Node „HTTP Request“, etwa Wetter (Open-Meteo), Feiertage (OpenHolidays) oder OpenStreetMap. Tabellen direkt in n8n mit dem Node „Data Table“.
 
+### Daten und Systeme der TCF (beim Planen vorschlagen)
+- **one.meta:** liest die Datensätze der TCF aus one.data (POIs, Veranstaltungen). Zugang vom Typ `destinationMetaApi` mit Experience `visitfrankfurt`, License Key leer. Typen und Parameter stehen im Feed.
+- **one.data:** legt Datensätze an, ändert Felder und startet Hintergrund-Jobs wie den KI-Wizard für Mediendaten. Zugang über den eigenen Login bei id.destination.one. In one.data erst schreiben, wenn die Redaktion zugestimmt hat, vorher eine Vorschlagsliste bauen.
+- **pixx.io:** die Mediendatenbank der TCF. HTTP Request mit einem Zugang vom Typ „Header Auth“ (`Authorization`, Wert `Bearer <Schlüssel>`), Schlüssel im Zugangsbereich, Endpunkte unter https://docs.pixx.io.
+- **Bilder beschreiben (Alt-Texte):** KI-Baustein von one.intelligence in einer Basic LLM Chain mit einer Nachricht vom Typ „Image (Binary)“.
+- **Microsoft 365** (Outlook, Teams-Kanal, SharePoint): erst nach Freigabe der IT, siehe Skill `m365-google-freigaben`. Bis dahin mit Beispieldaten bauen.
+- **oi.calls:** Jede Ausführung eines Workflows kostet einen oi.call, auch Sub-Workflows, dazu jeder Aufruf des KI-Bausteins. Auslöser nicht im Minutentakt laufen lassen.
+
 ### Datenbank: nach Bedarf einbinden
 Für die meisten Fälle reichen **n8n Data Tables** (eingebaut, `n8n_manage_datatable`): nutze sie als **Default**. Der Speicher gilt für die ganze n8n, deshalb keine großen Datenmengen und keine Dateien hinein.
 

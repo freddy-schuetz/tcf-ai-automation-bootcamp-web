@@ -69,6 +69,15 @@ Fertiger Beispiel-Workflow zum Importieren: `examples/workflows/datatable-alle-z
 
 → **Für die allermeisten n8n-Vorhaben ist das der richtige, niederschwelligste Weg.**
 
+## 1b. NocoDB des Bootcamps: Tabellen für Mensch und Maschine
+
+Unter https://nocodb.tcf.buildbar.de liegt die Base „TCF Bootcamp“. Workflows schreiben Ergebnisse hinein, Kolleginnen und Kollegen lesen und bearbeiten sie im Browser wie eine Tabelle, etwa eine Vorschlagsliste für die Redaktion oder eine Liste mit Standardantworten.
+
+- **Zugang:** Team-Login (E-Mail, Passwort) und API-Token stehen im Zugangsbereich https://tcf.buildbar.de/#zugang.
+- **In n8n:** Baustein „NocoDB“ (`n8n-nodes-base.nocoDb`) mit einem Zugang vom Typ „NocoDB Token“ (`nocoDbApiToken`): Host `https://nocodb.tcf.buildbar.de`, dazu der API-Token. Den Zugang legt die Person selbst im n8n-Editor an.
+- **Namen:** Tabellen beginnen mit dem Kürzel der Person.
+- **Nicht hinein:** sensible oder personenbezogene Daten und die STR-Zahlen.
+
 ## 2. TCF-Supabase: echte Datenbank für veröffentlichte Apps
 
 Wenn eine **veröffentlichte App** (`https://app-xxxx.tcf.buildbar.de`) und/oder **mehrere Dienste** eine **gemeinsame** Postgres-Datenbank brauchen, oder du **Login/Auth**, **Datei-Storage** bzw. **Vektorsuche (pgvector, z. B. KI-Gedächtnis)** willst.
