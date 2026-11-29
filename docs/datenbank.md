@@ -75,6 +75,7 @@ Unter https://nocodb.tcf.buildbar.de liegt die Base „TCF Bootcamp“. Workflow
 
 - **Zugang:** Team-Login (E-Mail, Passwort) und API-Token stehen im Zugangsbereich https://tcf.buildbar.de/#zugang.
 - **In n8n:** Baustein „NocoDB“ (`n8n-nodes-base.nocoDb`) mit einem Zugang vom Typ „NocoDB Token“ (`nocoDbApiToken`): Host `https://nocodb.tcf.buildbar.de`, dazu der API-Token. Den Zugang legt die Person selbst im n8n-Editor an.
+- **Zeilen anlegen (getestet 29.11.2026, n8n 2.49):** „Data to Send“ auf **Define Below for Each Column** lassen (`dataToSend: "mapWithFields"`, je Spalte ein Ausdruck in `fieldsMapper.value`, Schema-IDs sind die Spaltennamen). „Auto-Map Input Data to Columns“ übernimmt nur Felder unter `fields` und legt sonst leere Zeilen an.
 - **Namen:** Tabellen beginnen mit dem Kürzel der Person.
 - **Nicht hinein:** sensible oder personenbezogene Daten und die STR-Zahlen.
 
