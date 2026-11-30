@@ -59,7 +59,7 @@ Im TCF-Setup gibt es keine gemeinsamen Zugänge zu bezahlten Datendiensten. Dabe
 
 | Wenn das Vorhaben … | dann | Achtung |
 |---|---|---|
-| Texte verstehen, sortieren, zusammenfassen oder Entwürfe schreiben soll | **KI über one.intelligence** (eigener Node in n8n) | Normalfall für alles mit KI. Den Zugang legt die Person einmal selbst in ihrem n8n-Konto an |
+| Texte verstehen, sortieren, zusammenfassen oder Entwürfe schreiben soll | **KI über one.intelligence** (eigener Node in n8n) | Normalfall für alles mit KI. Den Zugang legst du an, den Schlüssel fügt die Person einmal in den Chat ein |
 | eine Tabelle braucht | **Data Tables** in n8n | eigenes Kürzel im Namen |
 | eine App mit Login, Datei-Upload oder eigener Datenbank braucht | **Supabase des Bootcamps** | Schlüssel im Zugangsbereich, keine sensiblen Daten |
 | eine Seite oder ein Formular für Menschen braucht | **n8n-Formular** oder eine kleine **App**, veröffentlicht mit `/deploy` | |

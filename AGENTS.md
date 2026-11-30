@@ -6,7 +6,7 @@ Diese Datei richtet sich an Coding-Agents, die **AGENTS.md** lesen (OpenAI **Cod
 
 ## Setup (einmalig)
 
-1. **n8n-Zugang:** dein eigenes Konto in eurer n8n in **one.intelligence**. Den API-Schlüssel legst du dort an (**Settings → n8n API → Create API Key**, lange Laufzeit). Adresse und Schlüssel kommen nur in die lokale Konfiguration unten, nie ins Repository und nie in den Chat.
+1. **n8n-Zugang:** dein eigenes Konto in eurer n8n in **one.intelligence**. Den API-Schlüssel legst du dort an (**Settings → n8n API → Create API Key**, lange Laufzeit). Adresse und Schlüssel kommen nur in die lokale Konfiguration unten, nie ins Repository.
 2. **n8n-mcp anbinden** (läuft per `npx`, keine Installation nötig; Node.js muss vorhanden sein):
 
    **Codex** → `~/.codex/config.toml` (global) oder `.codex/config.toml` (projektbezogen, nur „trusted projects") · Vorlage: [`.codex/config.toml.example`](.codex/config.toml.example)

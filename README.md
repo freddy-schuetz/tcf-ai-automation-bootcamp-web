@@ -180,7 +180,7 @@ Zum Schluss den Pull Request nach `main` übernehmen, dann ist alles in deinem R
 ---
 
 ## ⚠️ Sicherheit
-- **Niemals** API-Schlüssel (n8n, one.intelligence, Supabase service_role) in Workflow-Parameter, Code, Repo oder den Chat schreiben: dafür gibt es **n8n-Credentials**, die du selbst im n8n-Editor anlegst.
+- **Niemals** API-Schlüssel (n8n, one.intelligence, Supabase service_role) in Workflow-Parameter, Code oder Repo schreiben: dafür gibt es **n8n-Credentials**. Die legt Claude für dich an, den Schlüssel gibst du ihm im Chat.
 - In der `.mcp.json` steht eine **Verbindungs-URL mit deinem persönlichen Token**. Dein **n8n-API-Key liegt beim Hub**, nicht im Repo, aber die URL ist **wie ein Passwort**. Dein Repository ist **privat** in deinem eigenen GitHub-Account: Lass es privat. Bevor du es teilst oder öffentlich machst, ersetze den Token wieder durch den Platzhalter `HIER-TRAEGT-DER-HUB-DEINEN-TOKEN-EIN`.
 - Gemeinsame Bootcamp-Datenbank (Supabase): **keine sensiblen oder personenbezogenen Daten**, nur **Test- oder Beispieldaten**. Sensible Daten des Hauses nie in den Chat kopieren.
 - Keinen offenen KI-Chat veröffentlichen (siehe oben).

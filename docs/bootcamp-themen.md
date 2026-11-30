@@ -17,7 +17,7 @@ Dieselben Themen findest du online unter https://tcf.buildbar.de/vorhaben.
 - **Starte mit Beispieldaten.** Ein paar echte, aber unkritische Beispiele reichen für den ersten Prototyp. Personenbezogene Daten entfernst du vorher.
 - **Ein Mensch prüft, bevor etwas rausgeht.** Entwürfe statt automatisch versenden, zumindest am Anfang.
 - **Zahlen kommen aus der Quelle, nicht aus der KI.** Die KI ordnet ein und formuliert. Rechnen und Zählen macht der Workflow.
-- **Zugangsdaten gehören in n8n, nicht ins Repository.** Die KI in deinen Workflows läuft über one.intelligence: Den Zugang vom Typ „one.intelligence“ legst du einmal selbst in deinem n8n-Konto an, den Schlüssel dafür gibt es in one.intelligence unter Einstellungen, Konto, API-Schlüssel.
+- **Zugangsdaten gehören in n8n, nicht ins Repository.** Die KI in deinen Workflows läuft über one.intelligence: Den Schlüssel dafür erzeugst du in one.intelligence unter Einstellungen, Konto, API-Schlüssel und gibst ihn Claude im Chat. Claude legt damit den Zugang vom Typ „one.intelligence“ in deinem n8n-Konto an.
 - **Deine n8n gehört dir.** Du arbeitest in deinem eigenen Konto in eurer n8n in one.intelligence. Webhook-Pfade gelten aber für die ganze n8n, deshalb beginnen sie mit deinem Kürzel.
 - **Daten ablegen:** n8n Data Tables sind in eurer n8n dabei und für den Start die einfachste Wahl. Für Apps mit Login oder Dateien gibt es die Supabase des Bootcamps (Zugänge im Zugangsbereich).
 - **Eine kleine Oberfläche ist optional.** Wenn du eine brauchst, sag Claude „veröffentliche meine App“. Sie läuft dann unter einer Adresse wie https://app-xxxx.tcf.buildbar.de.

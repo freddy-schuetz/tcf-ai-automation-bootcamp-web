@@ -50,8 +50,8 @@ Du wählst einen von zwei Wegen. Beide führen zum selben Ergebnis.
 
 - [ ] Du hast ein **Konto in eurer n8n in one.intelligence** und kannst dich anmelden. Die Adresse eurer n8n (https://n8n.oi.destination.one) ist im Hub und in der Desktop-Einrichtung schon eingetragen.
 - [ ] Du kannst dort einen **API-Schlüssel** anlegen: Einstellungen, „n8n API“, „Create API Key“. Wähl eine **lange Laufzeit**, damit dein Projekt auch nach dem Bootcamp verbunden bleibt. Läuft er doch ab, hinterlegst du einen neuen unter https://hub.tcf.buildbar.de/erneuern.
-- [ ] Du weißt: Den Schlüssel trägst du nur beim Einrichten ein (Hub oder Desktop-Einrichtung), **nie in den Chat** und nie in eine Datei im Repository.
-- [ ] **KI in deinen Workflows** läuft über one.intelligence. Den Zugang vom Typ „one.intelligence“ legst du einmal selbst in deinem n8n-Konto an. Den API-Schlüssel dafür bekommst du in one.intelligence unter Einstellungen, Konto, API-Schlüssel.
+- [ ] Du weißt: Den n8n-Schlüssel gibst du nur beim Einrichten an (im Hub oder im Chat mit Claude) und nie in eine Datei im Repository.
+- [ ] **KI in deinen Workflows** läuft über one.intelligence. Den API-Schlüssel dafür erzeugst du in one.intelligence unter Einstellungen, Konto, API-Schlüssel. Claude legt damit den Zugang vom Typ „one.intelligence“ in deinem n8n-Konto an.
 - [ ] **Eigenes Kürzel:** Workflows, Tabellen und Webhook-Pfade beginnen mit deinem Kürzel (zum Beispiel `mk-anfragen`). Webhook-Pfade gelten für die ganze n8n in one.intelligence, auch für andere Häuser.
 - [ ] **Workflows ohne Webhook startest du selbst:** Im Web-Weg kann Claude Workflows **mit Webhook** auslösen, aber keine mit Zeitplan oder manuellem Trigger. Der Test meldet dann „Workflow cannot be triggered externally“. Solche Workflows startest du im n8n-Editor selbst mit „Execute workflow“. Die Meldung ist kein Fehler in deinem Workflow.
 
