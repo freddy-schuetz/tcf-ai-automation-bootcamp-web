@@ -100,6 +100,7 @@ Offene Daten über den Node „HTTP Request“, etwa Wetter (Open-Meteo), Feiert
 ### Daten und Systeme der TCF (beim Planen vorschlagen)
 - **one.meta:** liest die Datensätze der TCF aus one.data (POIs, Veranstaltungen). Zugang vom Typ `destinationMetaApi` mit Experience `visitfrankfurt`, License Key leer. Typen und Parameter stehen im Feed.
 - **one.data:** legt Datensätze an, ändert Felder und startet Hintergrund-Jobs wie den KI-Wizard für Mediendaten. Zugang über den eigenen Login bei id.destination.one. In one.data erst schreiben, wenn die Redaktion zugestimmt hat, vorher eine Vorschlagsliste bauen.
+- **Brevo, DataForSEO, Apify:** gemeinsame Zugänge aus Friedemanns Konten, im gemeinsamen Projekt als „Brevo (gemeinsam)“, „DataForSEO (gemeinsam)“ und „Apify (gemeinsam)“, Schlüssel für eigene Zugänge im Zugangsbereich. Mails zum Testen, Google-Einträge, Websites ohne Schnittstelle. DataForSEO und Apify kosten je Abfrage Geld, siehe die Abschnitte unten.
 - **pixx.io:** die Mediendatenbank der TCF. HTTP Request mit einem Zugang vom Typ „Header Auth“ (`Authorization`, Wert `Bearer <Schlüssel>`), Schlüssel im Zugangsbereich, Endpunkte unter https://docs.pixx.io.
 - **Bilder beschreiben (Alt-Texte):** KI-Baustein von one.intelligence in einer Basic LLM Chain mit einer Nachricht vom Typ „Image (Binary)“.
 - **Microsoft 365** (Outlook, Teams-Kanal, SharePoint): erst nach Freigabe der IT, siehe Skill `m365-google-freigaben`. Bis dahin mit Beispieldaten bauen.
@@ -228,6 +229,58 @@ nachträglich per MCP ändern; das geht im n8n-Editor.
 
 **Sag klar, wenn du einen Workflow nicht selbst starten konntest**, und bitte um den Klick im
 Editor. Eine grüne Validierung ist kein Testlauf.
+
+### Google-Daten (DataForSEO)
+
+- Im gemeinsamen Projekt liegt der Zugang **„DataForSEO (gemeinsam)“** (Typ `httpBasicAuth`, die ID steht im Zugangsbereich). Workflows im persönlichen Projekt der Person sehen ihn nicht: Dann legst du dort einen eigenen Zugang vom Typ *Basic Auth* an (Benutzer = Login, Passwort = Passwort; beides kopiert die Person aus dem Zugangsbereich in den Chat). Damit lassen sich **Google-Einträge** abfragen: Öffnungszeiten, Adresse, Telefon, Bewertungen, Kategorien.
+- Verwendung: **HTTP Request**-Node auf `https://api.dataforseo.com/v3/business_data/google/my_business_info/live`, Methode POST, Authentifizierung *Generic Credential Type* → *Basic Auth*. Der Body ist eine Liste mit einer Aufgabe, so am 01.12.2026 getestet:
+  ```json
+  [{ "keyword": "Städel Museum Frankfurt am Main", "language_code": "de", "location_name": "Germany" }]
+  ```
+  Das Ergebnis steht unter `tasks[0].result[0].items[0]` (`title`, `address`, `rating.value`, `work_time`).
+- **Ort in den Suchbegriff.** Ohne Ort im `keyword` trifft der Dienst bei gleichnamigen Betrieben leicht den falschen und meldet keinen Fehler. Name und Adresse des Treffers mit dem gesuchten Betrieb vergleichen.
+- ⚠⚠ **Jede Abfrage kostet echtes Geld**, rund **0,005 USD je Betrieb**, aus einem Guthaben von Friedemann, das sich alle teilen. Deshalb:
+  - **Zuerst mit genau einem Betrieb testen**, nicht mit einer Liste.
+  - Vor einem Lauf über viele Betriebe überschlagen: 100 Betriebe täglich sind rund 15 USD im Monat, stündlich rund 360.
+  - Keine Schleife über eine ganze Tabelle bauen, ohne die Zeilenzahl vorher zu begrenzen.
+- Der Dienst **liest nur**. Ein Google-Eintrag lässt sich darüber nicht ändern.
+- Login und Passwort gehören **nie** in Workflow-Parameter, Code-Nodes, eine Oberfläche oder das Repository. Immer den Zugang nehmen.
+
+### Websites ohne Schnittstelle (Apify)
+
+- Im gemeinsamen Projekt liegt der Zugang **„Apify (gemeinsam)“** (Typ `httpHeaderAuth`, die ID steht im Zugangsbereich). Für Workflows im persönlichen Projekt legst du einen eigenen Zugang vom Typ *Header Auth* an: Name `Authorization`, Wert `Bearer ` (mit Leerzeichen) und dahinter der Schlüssel aus dem Zugangsbereich. Apify betreibt fertige Scraper, dort **Actors** genannt, für Seiten ohne Datenschnittstelle: Google-Maps-Suchen, TripAdvisor, Booking.com oder beliebige Websites als Text.
+- Verwendung: **HTTP Request**-Node, Methode POST, Authentifizierung *Generic Credential Type* → *Header Auth*. Adresse:
+  `https://api.apify.com/v2/actors/<ACTOR>/run-sync-get-dataset-items?maxTotalChargeUsd=0.5&timeout=180`
+  Die Eingabe des Actors geht als JSON in den Body (*Send Body* → *Specify Body: Using JSON*). Die Ergebnisse kommen direkt als Liste zurück.
+- Actors, die im Tourismus meist passen. In der Adresse steht der Name mit Tilde. Die ersten zwei sind am 21.09.2026 mit genau dieser Anleitung getestet, die anderen zwei laut Apify Store:
+
+  | Zweck | Actor | Menge begrenzen mit |
+  |---|---|---|
+  | Orte aus Google Maps (Adresse, Öffnungszeiten, Bewertung) | `compass~crawler-google-places` | `maxCrawledPlacesPerSearch` (leer heißt: alle Orte) |
+  | Beliebige Website als Text | `apify~website-content-crawler` | `maxCrawlPages` und `maxCrawlDepth`; dazu Pflichtfeld `proxyConfiguration` |
+  | TripAdvisor (Hotels, Restaurants, Attraktionen) | `maxcopell~tripadvisor` | `maxItemsPerQuery` |
+  | Booking.com (Unterkünfte, Preise) | `voyager~booking-scraper` | `maxItems` im Body; Preise nur mit `checkIn`, `checkOut`, `adults` und `rooms` |
+
+  **Google Maps über Apify oder DataForSEO?** Einzelne, bekannte Betriebe nachschlagen: DataForSEO. Apify nur, um nach Kategorie und Ort zu suchen, also Betriebe zu finden, die man noch nicht kennt.
+
+  Beispiel-Body für Google Maps:
+  ```json
+  { "searchStringsArray": ["Museum"], "locationQuery": "Frankfurt am Main, Germany",
+    "maxCrawledPlacesPerSearch": 1, "language": "de" }
+  ```
+  Beispiel-Body für eine Website: `{ "startUrls": [{ "url": "https://…" }], "maxCrawlPages": 1, "maxCrawlDepth": 0, "proxyConfiguration": { "useApifyProxy": true } }`
+- Für andere Seiten im Apify Store nach dem Namen suchen. Immer die **volle Kennung mit Benutzername** nehmen, unter ähnlichen Namen gibt es Nachbauten. Vor dem ersten Lauf im Input-Schema nachsehen, **wie das Mengenfeld heißt**, und prüfen, dass der Actor **keine monatliche Miete** (*rental*) verlangt.
+- ⚠⚠ **Jeder Lauf kostet echtes Geld** aus einem kleinen Monatsbudget, das sich das Bootcamp mit anderen Projekten von Friedemann teilt. Ist es aufgebraucht, antwortet Apify für alle mit Fehler **402**. Ein Testlauf mit einem Ergebnis kostet um einen Cent, teuer wird es über die Menge. Deshalb:
+  - **Die Menge im Body begrenzen**, mit dem Feld aus der Tabelle. Ohne Grenze holt der Google-Maps-Actor alle Orte und der Website-Crawler bis zu 9.999.999 Seiten.
+  - **`maxItems` in der Adresse bremst nicht.** Es deckelt nur die Abrechnung bei einem Teil der Actors, bei den vier oben nicht. Im Body ist `maxItems` nur beim Booking-Actor das Mengenfeld.
+  - **`maxTotalChargeUsd` in der Adresse** deckelt die Kosten eines Laufs. Manche Actors verlangen einen Mindestwert, der Google-Maps-Actor **0.5**; darunter kommt Fehler 400. Mit 0.5 anfangen.
+  - **Zuerst mit 1 bis 3 Ergebnissen testen**, nicht mit einer Liste.
+  - Keine Schleife und keinen Zeitplan bauen, ohne vorher Anzahl und Kosten zu überschlagen.
+- **Zeit:** Der Aufruf wartet höchstens 5 Minuten. Danach kommt Fehler **408**, und der Lauf arbeitet im Hintergrund weiter. `timeout=180` in der Adresse beendet ihn vorher.
+- Die Option *Timeout* im HTTP-Node **weglassen oder auf mindestens 200000 ms stellen**. Fügt man sie hinzu, steht sie zunächst auf **10000 ms**: Dann bricht n8n nach 10 Sekunden ab, der Lauf bei Apify arbeitet aber weiter und kostet. In dem Fall nicht einfach neu starten.
+- ⚠️ **Erfolg heißt nicht, dass die Seite stimmt.** Apify meldet auch dann Erfolg, wenn die abgerufene Seite nur „Seite nicht gefunden“ enthält. Den Text des ersten Ergebnisses ansehen, bevor weitergebaut wird.
+- **Personenbezogene Daten:** Bewertungen enthalten Namen von Gästen. Nur auswerten, was gebraucht wird, und keine Namen dauerhaft speichern.
+- Der Schlüssel gehört **nie** in Workflow-Parameter, Code-Nodes, eine Oberfläche oder das Repository. Immer den Zugang nehmen.
 
 ### Mailversand
 

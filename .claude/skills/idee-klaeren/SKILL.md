@@ -55,7 +55,7 @@ Klär nacheinander diese Punkte, in Alltagssprache und mit Beispielen:
 - **Oberfläche nötig?** Braucht es eine **Seite oder ein Formular für Menschen** (→ zusätzlich ein Frontend) oder läuft alles **im Hintergrund** (→ nur n8n)?
 
 #### Was im Bootcamp-Setup dabei ist
-Im TCF-Setup gibt es keine gemeinsamen Zugänge zu bezahlten Datendiensten. Dabei ist, was eure n8n in one.intelligence und das Bootcamp-Setup mitbringen. **Denk es beim Planen mit und schlag es vor, wenn das Vorhaben es braucht**, in Alltagssprache.
+Im TCF-Setup gibt es gemeinsame Zugänge zu Brevo (Mails), DataForSEO (Google-Einträge) und Apify (Websites ohne Schnittstelle). Dabei ist, was eure n8n in one.intelligence und das Bootcamp-Setup mitbringen. **Denk es beim Planen mit und schlag es vor, wenn das Vorhaben es braucht**, in Alltagssprache.
 
 | Wenn das Vorhaben … | dann | Achtung |
 |---|---|---|
@@ -65,10 +65,12 @@ Im TCF-Setup gibt es keine gemeinsamen Zugänge zu bezahlten Datendiensten. Dabe
 | eine Seite oder ein Formular für Menschen braucht | **n8n-Formular** oder eine kleine **App**, veröffentlicht mit `/deploy` | |
 | **offene Daten** abruft (Wetter, Feiertage, Statistik, Veranstaltungs-Feeds) | nichts nötig, geht direkt mit HTTP Request | |
 | Infos von **einfachen Websites** braucht | HTTP Request liest die Seite, die KI zieht die Angaben heraus | Nutzungsbedingungen der Seite beachten |
+| Angaben zu **bekannten Betrieben aus Google** braucht (Öffnungszeiten, Adresse, Telefon, Bewertungen) | **DataForSEO** (Zugang „DataForSEO (gemeinsam)“ oder eigener mit Login und Passwort aus dem Zugangsbereich) | kostet je Abfrage Geld, CLAUDE.md, Abschnitt Google-Daten |
+| Daten von **Websites ohne Schnittstelle** braucht (TripAdvisor, Booking.com, Seiten mit Bot-Schutz) oder **Betriebe nach Kategorie und Ort sucht** | **Apify** (Zugang „Apify (gemeinsam)“ oder eigener mit dem Schlüssel aus dem Zugangsbereich) | kostet je Lauf Geld, kleines Monatsbudget, CLAUDE.md, Abschnitt Apify |
 | in **eigenen Dokumenten suchen** soll | wenige Dokumente: Text direkt in den Prompt. Für eine große Wissensbasis gibt es keinen fertigen Zugang | mit Friedemann klären |
 | **Mails verschicken** soll | **Brevo** zum Testen (Schlüssel und Absender im Zugangsbereich, im gemeinsamen Projekt der Zugang „Brevo (gemeinsam)“), für den Dauerbetrieb das Postfach des Hauses nach Freigabe der IT | CLAUDE.md, Abschnitt Mailversand |
 
-- **Nicht dabei** sind Dienste, die je Abfrage abrechnen: Google-Einträge von Betrieben (zum Beispiel DataForSEO), Seiten mit Bot-Schutz oder viel JavaScript (zum Beispiel Apify), Sprache zu Text. Braucht ein Vorhaben so etwas, im Steckbrief festhalten: welcher Dienst, wer das Konto anlegt und bezahlt, **wie oft und für wie viele Einträge** der Ablauf läuft. Einmal am Tag für 20 Betriebe ist etwas anderes als stündlich für 2.000. Bis das geklärt ist, mit Beispieldaten bauen.
+- **DataForSEO und Apify kosten je Abfrage Geld** (Konten von Friedemann, begrenztes Guthaben). Im Bootcamp mit wenigen Einträgen testen. Für den Dauerbetrieb im Steckbrief festhalten: welcher Dienst, wer das Konto anlegt und bezahlt, **wie oft und für wie viele Einträge** der Ablauf läuft. Einmal am Tag für 20 Betriebe ist etwas anderes als stündlich für 2.000. **Nicht dabei** ist Sprache zu Text.
 - Wie man den KI-Node, Data Tables und die Supabase anschließt, steht in `CLAUDE.md`.
 
 ### 3. Bootcamp-Rahmen klären (immer, kurz)
