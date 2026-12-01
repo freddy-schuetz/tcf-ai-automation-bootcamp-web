@@ -231,7 +231,7 @@ Editor. Eine grüne Validierung ist kein Testlauf.
 
 ### Mailversand
 
-**Mailversand funktioniert.** Für Mails aus n8n gibt es im Bootcamp **Brevo** (Konto von Friedemann). Im gemeinsamen Projekt liegt der Zugang **„Brevo (gemeinsam)“** (ID `EaDhQ3JVvtR36sdo`, Typ `sendInBlueApi`). Workflows im persönlichen Projekt der Person sehen ihn nicht: Dann legst du dort einen eigenen Zugang vom Typ `sendInBlueApi` an (Feld `apiKey`). Schlüssel und Absender kopiert die Person aus dem Zugangsbereich auf tcf.buildbar.de in den Chat.
+**Mailversand funktioniert.** Für Mails aus n8n gibt es im Bootcamp **Brevo** (Konto von Friedemann). Im gemeinsamen Projekt liegt der Zugang **„Brevo (gemeinsam)“** (Typ `sendInBlueApi`, die ID steht im Zugangsbereich). Workflows im persönlichen Projekt der Person sehen ihn nicht: Dann legst du dort einen eigenen Zugang vom Typ `sendInBlueApi` an (Feld `apiKey`). Schlüssel und Absender kopiert die Person aus dem Zugangsbereich auf tcf.buildbar.de in den Chat.
 
 Node **`n8n-nodes-base.sendInBlue`** (im Editor „Brevo“), `typeVersion: 1.1`, `resource: "email"`, `operation: "send"`:
 
