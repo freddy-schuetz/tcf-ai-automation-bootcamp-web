@@ -66,7 +66,7 @@ Im TCF-Setup gibt es keine gemeinsamen Zugänge zu bezahlten Datendiensten. Dabe
 | **offene Daten** abruft (Wetter, Feiertage, Statistik, Veranstaltungs-Feeds) | nichts nötig, geht direkt mit HTTP Request | |
 | Infos von **einfachen Websites** braucht | HTTP Request liest die Seite, die KI zieht die Angaben heraus | Nutzungsbedingungen der Seite beachten |
 | in **eigenen Dokumenten suchen** soll | wenige Dokumente: Text direkt in den Prompt. Für eine große Wissensbasis gibt es keinen fertigen Zugang | mit Friedemann klären |
-| **Mails verschicken** soll | Mail-Zugang des Hauses (Outlook) nach Freigabe der IT, bis dahin Ergebnis als Seite oder Tabelle | Skill `m365-google-freigaben` |
+| **Mails verschicken** soll | **Brevo** zum Testen (Schlüssel und Absender im Zugangsbereich, im gemeinsamen Projekt der Zugang „Brevo (gemeinsam)“), für den Dauerbetrieb das Postfach des Hauses nach Freigabe der IT | CLAUDE.md, Abschnitt Mailversand |
 
 - **Nicht dabei** sind Dienste, die je Abfrage abrechnen: Google-Einträge von Betrieben (zum Beispiel DataForSEO), Seiten mit Bot-Schutz oder viel JavaScript (zum Beispiel Apify), Sprache zu Text. Braucht ein Vorhaben so etwas, im Steckbrief festhalten: welcher Dienst, wer das Konto anlegt und bezahlt, **wie oft und für wie viele Einträge** der Ablauf läuft. Einmal am Tag für 20 Betriebe ist etwas anderes als stündlich für 2.000. Bis das geklärt ist, mit Beispieldaten bauen.
 - Wie man den KI-Node, Data Tables und die Supabase anschließt, steht in `CLAUDE.md`.

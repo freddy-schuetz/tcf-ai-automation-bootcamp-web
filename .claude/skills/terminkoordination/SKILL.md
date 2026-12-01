@@ -37,7 +37,7 @@ Alle Typen und Operationen mit n8n-mcp geprüft. Versionen wie im Beispiel-Workf
 4. `n8n-nodes-base.splitOut` (1): `fieldToSplitOut: teilnehmende`, `include: noOtherFields`
 5. `n8n-nodes-base.set` „Einladung formulieren“: `an`, `betreff`, `text` (Umfragewerte per `$('Umfrage-Daten (Beispiel)').first().json`)
 6. `n8n-nodes-base.if` (2.3): `mail_versenden` ist true
-7. true: Versand über den Mail-Zugang des Hauses, zum Beispiel `n8n-nodes-base.microsoftOutlook` (Nachricht senden), erst nach Freigabe der IT (Skill `m365-google-freigaben`). Einen gemeinsamen Mailversand gibt es im Bootcamp nicht. Bis zur Freigabe bleibt `mail_versenden` auf false.
+7. true: Versand zum Testen über Brevo (`n8n-nodes-base.sendInBlue`, typeVersion 1.1, Empfängerfeld `recipients`, siehe CLAUDE.md, Abschnitt Mailversand) statt des Outlook-Knotens im Beispiel, nur an Personen, die zugestimmt haben. Für den Dauerbetrieb der Mail-Zugang des Hauses, zum Beispiel `n8n-nodes-base.microsoftOutlook` (Nachricht senden), nach Freigabe der IT (Skill `m365-google-freigaben`).
    „Send Email“ (`n8n-nodes-base.emailSend`, SMTP mit Passwort) ist bei Microsoft 365 meist abgeschaltet, siehe Skill `m365-google-freigaben`.
    false: `n8n-nodes-base.noOp` (Vorschau)
 

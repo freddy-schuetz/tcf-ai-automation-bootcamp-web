@@ -68,7 +68,7 @@ Nicht passend: einmalige Ad-hoc-Analysen (dafür reicht Claude direkt mit der Da
 ## Typische Fallen
 - **0 Items stoppen alles:** Liefert der Datenknoten nichts, laufen die folgenden Knoten nicht und niemand merkt es. Siehe Schritt 3.
 - **Data Table Get liefert nur 50 Zeilen**, solange `returnAll` aus ist. Zeilenzahl im Ergebnis gegen die Tabelle prüfen.
-- **Versand nur über einen Mail-Zugang des Hauses** (Outlook oder Gmail, siehe oben) und erst nach Freigabe der IT (Skill `m365-google-freigaben`). Einen gemeinsamen Mailversand gibt es im Bootcamp nicht. Bis die Freigabe da ist: Datei in der Ausführung oder Archivzeile in einer Data Table.
+- **Versand zum Testen über Brevo** (Node `n8n-nodes-base.sendInBlue`, typeVersion 1.1, Empfängerfeld `recipients`, Zugang und Absender siehe CLAUDE.md, Abschnitt Mailversand), nur an die Person selbst oder ihr Team. Für den Dauerbetrieb ein Mail-Zugang des Hauses (Outlook oder Gmail, siehe oben) nach Freigabe der IT (Skill `m365-google-freigaben`). Ohne Versand: Datei in der Ausführung oder Archivzeile in einer Data Table.
 - **Data Table Get liefert nur 50 Zeilen** — und zwar auch dann, wenn `limit` höher steht. Am 19.09.2026 gemessen: bei `limit: 2000` kamen 50 Zeilen, ohne Fehlermeldung. Zeilenzahl im Ergebnis immer gegen die Tabelle prüfen. Ab etwa 50 Zeilen über die API blättern, Rezept in `docs/datenbank.md`.
 - **Zeitzone:** Der Zeitplan und `$now` richten sich nach der Workflow-Zeitzone. Ohne Einstellung gilt die Instanz-Zeitzone, der Bericht kommt dann zur falschen Stunde oder mit verschobenem Zeitraum.
 - **Zeitplan läuft automatisch nur bei aktivem Workflow.** Im Editor lässt er sich per Klick testen, das beweist aber nicht, dass der Zeitplan aktiv ist.
