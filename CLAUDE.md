@@ -243,6 +243,7 @@ Editor. Eine grüne Validierung ist kein Testlauf.
   - **Zuerst mit genau einem Betrieb testen**, nicht mit einer Liste.
   - Vor einem Lauf über viele Betriebe überschlagen: 100 Betriebe täglich sind rund 15 USD im Monat, stündlich rund 360.
   - Keine Schleife über eine ganze Tabelle bauen, ohne die Zeilenzahl vorher zu begrenzen.
+- **Regelmäßige Läufe sind freigegeben** (Friedemann, 02.12.2026): Der gemeinsame Zugang darf im vollen Umfang genutzt werden, auch täglich oder wöchentlich und auch nach dem Bootcamp. Dafür musst du Friedemann nicht fragen. Nenn der Person vorher, was der Ablauf im Monat ungefähr kostet.
 - Der Dienst **liest nur**. Ein Google-Eintrag lässt sich darüber nicht ändern.
 - Login und Passwort gehören **nie** in Workflow-Parameter, Code-Nodes, eine Oberfläche oder das Repository. Immer den Zugang nehmen.
 
@@ -300,7 +301,7 @@ textContent  {{ $json.text }}
 
 **Kontingent:** 300 Mails am Tag, das Konto teilen sich das Bootcamp und andere Projekte. Deshalb nur an die Person selbst oder ihr Team, mit deren Einverständnis, keine Schleifen über Adresslisten und keine Auslöser im Minutentakt. Die Empfänger stehen fest im Workflow (Set-Node), nie aus einer Eingabe einer Oberfläche: Oberflächen sind öffentlich.
 
-**Für den Dauerbetrieb** nach dem Bootcamp einen eigenen Mail-Zugang des Hauses nehmen: das Postfach (Outlook, nach Freigabe der IT, Skill `m365-google-freigaben`) oder ein eigenes Brevo-Konto der TCF. Der Bootcamp-Zugang läuft über Friedemanns Konto und ist zum Testen da.
+**Für den Dauerbetrieb** nach dem Bootcamp einen eigenen Mail-Zugang des Hauses nehmen: das Postfach (Outlook, nach Freigabe der IT, Skill `m365-google-freigaben`) oder ein eigenes Brevo-Konto der TCF. Der Bootcamp-Zugang läuft über Friedemanns Konto. Bis der eigene Zugang steht, dürfen regelmäßige Mails an die Person und ihr Team darüber laufen, auch nach dem Bootcamp (Friedemann, 02.12.2026).
 
 **Ohne Versand geht es auch:** Ergebnis in eine Data Table schreiben oder den Webhook die fertige Liste zurückgeben lassen und im Frontend anzeigen. Für Berichte, die jemand prüfen soll, bevor sie rausgehen, eignet sich ein Outlook-**Entwurf** (`resource: "draft"`), sobald die Freigabe da ist.
 

@@ -70,7 +70,7 @@ Im TCF-Setup gibt es gemeinsame Zugänge zu Brevo (Mails), DataForSEO (Google-Ei
 | in **eigenen Dokumenten suchen** soll | wenige Dokumente: Text direkt in den Prompt. Für eine große Wissensbasis gibt es keinen fertigen Zugang | mit Friedemann klären |
 | **Mails verschicken** soll | **Brevo** zum Testen (Schlüssel und Absender im Zugangsbereich, im Projekt „Frankfurt Tourismus“ der Zugang „Brevo (gemeinsam)“), für den Dauerbetrieb das Postfach des Hauses nach Freigabe der IT | CLAUDE.md, Abschnitt Mailversand |
 
-- **DataForSEO und Apify kosten je Abfrage Geld** (Konten von Friedemann, begrenztes Guthaben). Im Bootcamp mit wenigen Einträgen testen. Für den Dauerbetrieb im Steckbrief festhalten: welcher Dienst, wer das Konto anlegt und bezahlt, **wie oft und für wie viele Einträge** der Ablauf läuft. Einmal am Tag für 20 Betriebe ist etwas anderes als stündlich für 2.000. **Nicht dabei** ist Sprache zu Text.
+- **DataForSEO und Apify kosten je Abfrage Geld** (Konten von Friedemann, begrenztes Guthaben). Im Bootcamp mit wenigen Einträgen testen. Für den Dauerbetrieb im Steckbrief festhalten: welcher Dienst, **wie oft und für wie viele Einträge** der Ablauf läuft und was das im Monat ungefähr kostet. DataForSEO darf über den gemeinsamen Zugang dauerhaft laufen, auch nach dem Bootcamp (Friedemann, 02.12.2026). Bei Apify klären, wer das Konto anlegt und bezahlt. Einmal am Tag für 20 Betriebe ist etwas anderes als stündlich für 2.000. **Nicht dabei** ist Sprache zu Text.
 - Wie man den KI-Node, Data Tables und die Supabase anschließt, steht in `CLAUDE.md`.
 
 ### 3. Bootcamp-Rahmen klären (immer, kurz)
