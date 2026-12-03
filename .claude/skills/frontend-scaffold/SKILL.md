@@ -32,6 +32,7 @@ Nach dem Kopieren: `node_modules/` und `.next/` entfernen, `name` in der `packag
   "name": "<projekt>-frontend",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": "24.x" },
   "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
   "dependencies": { "next": "^16.2.0", "react": "^19.2.0", "react-dom": "^19.2.0" },
   "devDependencies": {
@@ -42,7 +43,8 @@ Nach dem Kopieren: `node_modules/` und `.next/` entfernen, `name` in der `packag
 ```
 > Kein `lint`-Script mit `next lint`: Das Kommando gibt es in Next.js 16 nicht mehr. Wer Linting braucht, richtet ESLint separat ein (`"lint": "eslint ."` plus eslint-devDependencies) und aktualisiert danach die `package-lock.json` mit `npm install`.
 > Tailwind 4 braucht **kein** `autoprefixer`/`postcss` mehr (das Plugin `@tailwindcss/postcss` bündelt Lightning CSS). Exakte Patch-Versionen vor dem Festschreiben mit `npm view <pkg> version` prüfen, außer bei Tailwind (siehe nächster Hinweis).
-> ⚠️ **Tailwind exakt auf 4.3.0 lassen** (`tailwindcss` und `@tailwindcss/postcss`, ohne `^`) und nicht auf die neueste Version heben. Ab 4.3.5 lädt Tailwind `magic-string` 1.x, ein reines ES-Modul. Der Build-Server baut mit Node 22.11 und kann es nicht per `require()` laden: Das Veröffentlichen bricht mit „require() of ES Module …/magic-string“ ab, lokal mit neuerem Node fällt es nicht auf. Mit 4.3.0 baut der `frontend-starter` nachweislich (geprüft 01.12.2026).
+> ⚠️ **`engines` stehen lassen und Tailwind exakt auf 4.3.0 lassen** (`tailwindcss` und `@tailwindcss/postcss`, ohne `^`). Ab 4.3.5 lädt Tailwind `magic-string` 1.x, ein reines ES-Modul. Ohne `engines` baut der Build-Server (Coolify mit Nixpacks) mit Node 22.11 aus einem alten Paketstand und kann es nicht per `require()` laden: Das Veröffentlichen bricht mit „require() of ES Module …/magic-string“ ab, lokal mit neuerem Node fällt es nicht auf. Mit `"engines": { "node": "24.x" }` nimmt Nixpacks einen neueren Paketstand, dann baut auch Tailwind ab 4.3.5 (geprüft 03.12.2026). Der Pin auf 4.3.0 bleibt als Netz für Server ohne diese Wirkung.
+> ⚠️ **Nicht `NIXPACKS_NODE_VERSION=24` als Umgebungswert setzen.** Ohne `engines` scheitert der Bau damit schon beim Einrichten („undefined variable 'nodejs_24'“). Die Node-Version steuert allein `engines`.
 - Map-App: zusätzlich `"maplibre-gl": "^4.7.1"` unter dependencies.
 - AI-Streaming (Muster C): zusätzlich `"ai": "^6.0.0"`, `"@ai-sdk/anthropic": "^3.0.0"`, `"@ai-sdk/react": "^3.0.0"` unter dependencies (Code-Snippets im Skill `frontend-build`).
 - Prosa/Markdown-lastig: `"@tailwindcss/typography": "^0.5.15"` unter devDependencies, in TW4 via `@plugin "@tailwindcss/typography";` in der globalen CSS aktivieren.
