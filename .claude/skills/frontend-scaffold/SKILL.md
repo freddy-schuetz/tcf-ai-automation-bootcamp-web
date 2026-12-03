@@ -62,7 +62,15 @@ Nach dem Kopieren: `node_modules/` und `.next/` entfernen, `name` in der `packag
 }
 ```
 
-`next.config.mjs`, **nur Muster B** (Proxy):
+`next.config.mjs`, Muster A (ohne Proxy):
+```js
+/** @type {import('next').NextConfig} */
+export default {
+  // Kein Turbopack-Cache für `next build` (Grund im Hinweis darunter).
+  experimental: { turbopackFileSystemCacheForBuild: false },
+};
+```
+`next.config.mjs`, Muster B (Proxy):
 ```js
 const backend = process.env.BACKEND_URL || "http://127.0.0.1:8080";
 /** @type {import('next').NextConfig} */
@@ -70,9 +78,10 @@ export default {
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${backend}/:path*` }];
   },
+  experimental: { turbopackFileSystemCacheForBuild: false },
 };
 ```
-Muster A: eine leere `next.config.mjs` (`export default {};`) genügt.
+> ⚠️ **Build-Cache aus** (`experimental.turbopackFileSystemCacheForBuild: false`, im `frontend-starter` schon gesetzt): Next.js 16 speichert bei `next build` Zwischenstände in `.next/cache/turbopack`, und der Build-Server behält `.next/cache` von Bau zu Bau. Am 03.12.2026 kam so ein einmal gecachter Fehler auch nach der Reparatur bei jedem Bau wieder. Lokal landen ohne den Schalter außerdem Umgebungswerte im Cache. `next dev` behält seinen Cache.
 
 **Tailwind 4 (CSS-first, kein `tailwind.config.ts` mehr):**
 
